@@ -1,0 +1,18 @@
+Hollowmere Cemetery asset update
+================================
+
+Added transparent pixel-art assets in res://assets/cemetery/.
+
+Mob visuals:
+- kind = "ghoul"  -> zombie sprite
+- kind = "knight" -> skeleton knight sprite
+- kind = "wraith" -> wraith sprite
+- kind = "demon"  -> demon sprite
+
+The cemetery's three regular enemies now use the zombie sprite.
+The Ghoul Head raid boss uses the demon sprite.
+Each mob uses one static frame, while the existing AI, combat, HP, drops,
+quest progression, and boss wake-up logic remain in place.
+
+The cemetery now uses the supplied crypt, gravestones, lanterns, gargoyles,
+coffin, bones, dead bush, and mushrooms as placed sprite decorations.

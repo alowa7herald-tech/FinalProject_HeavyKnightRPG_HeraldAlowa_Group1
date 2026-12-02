@@ -1,0 +1,29 @@
+[gd_scene format=3 uid="uid://wkmrjrwyd8ya"]
+
+[ext_resource type="Script" uid="uid://c8fi3unyk1b0d" path="res://scripts/forest.gd" id="1_forest"]
+[ext_resource type="PackedScene" uid="uid://bur8jbsu7jpu0" path="res://scenes/equipment_shop.tscn" id="2_0afsd"]
+[ext_resource type="Script" uid="uid://bysqxpxp8toqj" path="res://player_status_hud.gd" id="3_bgcxa"]
+[ext_resource type="Script" uid="uid://dngc03fxxfm0r" path="res://scenes/gold_hud.gd" id="4_yj5dr"]
+[ext_resource type="PackedScene" uid="uid://b27tibvaaq6mw" path="res://player_inventory.tscn" id="5_xr56k"]
+[ext_resource type="Script" uid="uid://dfq67t50kt0lh" path="res://scenes/skill_tree.gd" id="6_sek5r"]
+
+[node name="WHISPERING WOODS" type="Node2D" unique_id=1278629861]
+script = ExtResource("1_forest")
+
+[node name="Handmade" type="Node2D" parent="." unique_id=657246628]
+
+[node name="EquipmentShop" parent="Handmade" unique_id=2011321361 instance=ExtResource("2_0afsd")]
+position = Vector2(-67, -464)
+
+[node name="EraseZones" type="Node2D" parent="." unique_id=1379064106]
+
+[node name="PlayerStatusHUD" type="CanvasLayer" parent="." unique_id=1138547203]
+script = ExtResource("3_bgcxa")
+
+[node name="GoldHUD" type="CanvasLayer" parent="." unique_id=1729387749]
+script = ExtResource("4_yj5dr")
+
+[node name="CanvasLayer" parent="." unique_id=2063613372 instance=ExtResource("5_xr56k")]
+
+[node name="SkillTree" type="CanvasLayer" parent="." unique_id=51308710]
+script = ExtResource("6_sek5r")

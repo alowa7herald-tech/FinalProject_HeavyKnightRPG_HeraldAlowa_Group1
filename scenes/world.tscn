@@ -1,0 +1,153 @@
+[gd_scene format=3 uid="uid://baf8oya0blwat"]
+
+[ext_resource type="PackedScene" uid="uid://bdofe5go7dv8q" path="res://scenes/player.tscn" id="1_nnsk1"]
+[ext_resource type="Texture2D" uid="uid://bvq66gml7jt5h" path="res://assets/characters/castle.png" id="1_rwgxs"]
+[ext_resource type="PackedScene" uid="uid://kicia8gaecyu" path="res://scenes/king.tscn" id="3_4wyf3"]
+[ext_resource type="PackedScene" uid="uid://b0f7f2bl2g6" path="res://scenes/ScreenFade.tscn" id="5_71j4m"]
+[ext_resource type="Script" uid="uid://bhylceqcfu2fo" path="res://scripts/hall_exit.gd" id="6_exit"]
+[ext_resource type="Texture2D" uid="uid://clv3ldcq5uucd" path="res://assets/characters/guard_left.png" id="7_gl"]
+[ext_resource type="Texture2D" uid="uid://cxc3onvrntvsd" path="res://assets/characters/guard_right.png" id="8_gr"]
+
+[sub_resource type="TileSet" id="TileSet_nnsk1"]
+tile_size = Vector2i(32, 32)
+
+[sub_resource type="RectangleShape2D" id="PillarShape_Left"]
+size = Vector2(80.95745, 143.68927)
+
+[sub_resource type="RectangleShape2D" id="PillarShape_Right"]
+size = Vector2(77, 228)
+
+[sub_resource type="RectangleShape2D" id="PillarShape_Front"]
+size = Vector2(80, 215)
+
+[sub_resource type="RectangleShape2D" id="GuardFeet"]
+size = Vector2(30, 14)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
+size = Vector2(23.000038, 1258)
+
+[sub_resource type="RectangleShape2D" id="HallExitShape"]
+size = Vector2(170, 34)
+
+[node name="World" type="Node2D" unique_id=789113609]
+
+[node name="Ground" type="TileMapLayer" parent="." unique_id=1923174849]
+tile_set = SubResource("TileSet_nnsk1")
+
+[node name="background" type="Sprite2D" parent="Ground" unique_id=1764452885]
+position = Vector2(645, 401.49997)
+scale = Vector2(0.90364593, 0.79394525)
+texture = ExtResource("1_rwgxs")
+
+[node name="Decorations" type="Node2D" parent="." unique_id=375826205]
+
+[node name="Pillars" type="Node2D" parent="." unique_id=1234567890]
+
+[node name="Pillar_Left_Back" type="StaticBody2D" parent="Pillars" unique_id=1234567891]
+position = Vector2(1029, 459)
+
+[node name="Pillar_Left_Back#CollisionShape2D" type="CollisionShape2D" parent="Pillars/Pillar_Left_Back" unique_id=1234567892]
+position = Vector2(-235, -300)
+rotation = 1.546674
+shape = SubResource("PillarShape_Left")
+
+[node name="Pillar_Left_Front" type="StaticBody2D" parent="Pillars" unique_id=1234567893]
+position = Vector2(520, 320)
+
+[node name="Pillar_Left_Front#CollisionShape2D" type="CollisionShape2D" parent="Pillars/Pillar_Left_Front" unique_id=1234567894]
+position = Vector2(-11.953369, -157.36057)
+rotation = 1.580688
+shape = SubResource("PillarShape_Left")
+
+[node name="Pillar_Right_Back" type="StaticBody2D" parent="Pillars" unique_id=1234567895]
+position = Vector2(730, 180)
+
+[node name="Pillar_Right_Back#CollisionShape2D" type="CollisionShape2D" parent="Pillars/Pillar_Right_Back" unique_id=1234567896]
+position = Vector2(189, 114)
+shape = SubResource("PillarShape_Right")
+
+[node name="Pillar_Right_Front" type="StaticBody2D" parent="Pillars" unique_id=1234567897]
+position = Vector2(730, 320)
+
+[node name="Pillar_Right_Front#CollisionShape2D" type="CollisionShape2D" parent="Pillars/Pillar_Right_Front" unique_id=1234567898]
+position = Vector2(-356.5, -9)
+shape = SubResource("PillarShape_Right")
+
+[node name="Pillar_Front_Left" type="StaticBody2D" parent="Pillars" unique_id=1234567899]
+position = Vector2(560, 360)
+
+[node name="Pillar_Front_Left#CollisionShape2D" type="CollisionShape2D" parent="Pillars/Pillar_Front_Left" unique_id=1234567900]
+position = Vector2(-189, 183)
+shape = SubResource("PillarShape_Front")
+
+[node name="Pillar_Front_Right" type="StaticBody2D" parent="Pillars" unique_id=1234567901]
+position = Vector2(690, 360)
+
+[node name="Pillar_Front_Right#CollisionShape2D" type="CollisionShape2D" parent="Pillars/Pillar_Front_Right" unique_id=1234567902]
+position = Vector2(226, 178)
+shape = SubResource("PillarShape_Front")
+
+[node name="ScreenFade" parent="." unique_id=1694018865 instance=ExtResource("5_71j4m")]
+visible = false
+offset_top = -4.0
+offset_right = 1286.0
+offset_bottom = 720.0
+
+[node name="Player" parent="." unique_id=1625288459 instance=ExtResource("1_nnsk1")]
+position = Vector2(648, 585)
+
+[node name="GuardLeft" type="StaticBody2D" parent="." unique_id=745674721]
+position = Vector2(490, 690)
+
+[node name="Sprite2D" type="Sprite2D" parent="GuardLeft" unique_id=976732689]
+texture_filter = 1
+position = Vector2(0, -54)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("7_gl")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GuardLeft" unique_id=363896006]
+position = Vector2(0, -7)
+shape = SubResource("GuardFeet")
+
+[node name="GuardRight" type="StaticBody2D" parent="." unique_id=1151059468]
+position = Vector2(790, 690)
+
+[node name="Sprite2D" type="Sprite2D" parent="GuardRight" unique_id=1410805185]
+texture_filter = 1
+position = Vector2(0, -54)
+scale = Vector2(0.8, 0.8)
+texture = ExtResource("8_gr")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="GuardRight" unique_id=688067944]
+position = Vector2(0, -7)
+shape = SubResource("GuardFeet")
+
+[node name="king" parent="." unique_id=762648554 instance=ExtResource("3_4wyf3")]
+position = Vector2(86, -75)
+
+[node name="Boundaries" type="StaticBody2D" parent="." unique_id=150714938]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Boundaries" unique_id=432352349]
+position = Vector2(648, -12.500008)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Leftwall" type="CollisionShape2D" parent="Boundaries" unique_id=1113454954]
+position = Vector2(10, 360)
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="rightwall" type="CollisionShape2D" parent="Boundaries" unique_id=1302005965]
+position = Vector2(1294, 391)
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="BottomWall" type="CollisionShape2D" parent="Boundaries" unique_id=1009485266]
+position = Vector2(651, 733)
+rotation = 1.5707964
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="HallExit" type="Area2D" parent="." unique_id=750652654]
+position = Vector2(640, 703)
+script = ExtResource("6_exit")
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="HallExit" unique_id=247931402]
+shape = SubResource("HallExitShape")

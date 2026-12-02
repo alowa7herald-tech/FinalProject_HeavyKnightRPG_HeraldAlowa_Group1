@@ -1,0 +1,5 @@
+
+.godot/
+.mono/
+.DS_Store
+Thumbs.db

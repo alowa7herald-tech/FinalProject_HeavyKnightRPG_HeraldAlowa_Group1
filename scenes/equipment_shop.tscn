@@ -1,0 +1,33 @@
+[gd_scene format=3 uid="uid://bur8jbsu7jpu0"]
+
+[ext_resource type="Script" uid="uid://cp5eiywwjla7k" path="res://scripts/equipment_shop.gd" id="1_ahyau"]
+[ext_resource type="Texture2D" uid="uid://cbh7frogj4vb1" path="res://assets/characters/Fantasy_RPG_Equipment_Stall_merchant.png" id="2_wpp6r"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
+size = Vector2(2.2399998, 1.5124998)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8vrlf"]
+size = Vector2(229, 136)
+
+[node name="EquipmentShop" type="Node2D" unique_id=2011321361]
+script = ExtResource("1_ahyau")
+
+[node name="Sprite2D" type="Sprite2D" parent="." unique_id=1280778042]
+position = Vector2(362.49597, 191.49998)
+scale = Vector2(0.18815625, 0.16308592)
+texture = ExtResource("2_wpp6r")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=765708680]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=761617957]
+position = Vector2(364, 188.625)
+scale = Vector2(100, 100)
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=1947258014]
+visible = false
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=713758192]
+position = Vector2(363, 200)
+shape = SubResource("RectangleShape2D_8vrlf")

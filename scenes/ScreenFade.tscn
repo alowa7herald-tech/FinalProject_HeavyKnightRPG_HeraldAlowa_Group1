@@ -1,0 +1,27 @@
+[gd_scene format=3 uid="uid://b0f7f2bl2g6"]
+
+[ext_resource type="Script" uid="uid://chcov2ory8m8x" path="res://scripts/screenfade.gd" id="1_kfkk4"]
+
+[node name="ScreenFade" type="Control" unique_id=1694018865]
+layout_mode = 3
+anchor_right = 0.64000005
+anchor_bottom = 0.628
+offset_left = -1.0
+offset_top = -2.0
+offset_right = -726.2001
+offset_bottom = -386.16
+script = ExtResource("1_kfkk4")
+
+[node name="ColorRect" type="ColorRect" parent="." unique_id=1156391085]
+layout_mode = 1
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+offset_left = -4.0
+offset_top = -2.0
+offset_right = -4.0
+offset_bottom = -2.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+color = Color(0, 0, 0, 1)

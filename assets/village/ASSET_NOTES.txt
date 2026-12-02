@@ -1,0 +1,3 @@
+Buildings: supplied CraftPix Fantasy Medieval Village Buildings pack. License supplied with pack: https://craftpix.net/file-licenses/
+Villagers: cut from the supplied reference screenshot. These are still images, not original animation sheets.
+Forest and player assets belong to the supplied HeavyKnight project.

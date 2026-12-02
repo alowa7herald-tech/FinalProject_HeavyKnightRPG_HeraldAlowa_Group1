@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://b27tibvaaq6mw"]
+
+[ext_resource type="Script" uid="uid://bg0vqcthb8mcs" path="res://player_inventory.gd" id="1_mdht6"]
+
+[node name="CanvasLayer" type="CanvasLayer" unique_id=2063613372]
+layer = 45
+
+[node name="PlayerInventory" type="Control" parent="." unique_id=1839218470]
+layout_mode = 3
+anchors_preset = 15
+anchor_right = 1.0
+anchor_bottom = 1.0
+grow_horizontal = 2
+grow_vertical = 2
+script = ExtResource("1_mdht6")

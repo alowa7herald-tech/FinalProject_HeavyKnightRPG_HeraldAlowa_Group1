@@ -1,0 +1,18 @@
+[gd_scene format=3 uid="uid://60gkgct3dvkj"]
+
+[ext_resource type="Texture2D" uid="uid://c8iuu4w5ni371" path="res://assets/characters/equipment_stall_x8.png" id="1_c176v"]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
+size = Vector2(487.71185, 129.54187)
+
+[node name="Store" type="Sprite2D" unique_id=980363442]
+position = Vector2(205, 156.9375)
+scale = Vector2(0.40625003, 0.3513184)
+texture = ExtResource("1_c176v")
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=225664195]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=2123378946]
+position = Vector2(-1.2966309, 142.7356)
+scale = Vector2(1, 0.9999999)
+shape = SubResource("RectangleShape2D_1vivr")

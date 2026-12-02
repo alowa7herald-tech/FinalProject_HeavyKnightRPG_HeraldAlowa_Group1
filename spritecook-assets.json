@@ -1,0 +1,10 @@
+{
+  "note": "Imported as assets/characters/guard_left.png and guard_right.png (top row of the sheet).",
+  "assets": [
+    {
+      "asset_id": "dddf199e-6605-4e5d-8d54-1ef01e471a51",
+      "label": "castle guards 2x2 sheet (front x2, 3/4 left, 3/4 right), 200x200",
+      "model": "gemini-nano-banana-2.1"
+    }
+  ]
+}

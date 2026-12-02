@@ -1,0 +1,2106 @@
+[gd_scene format=3]
+
+[ext_resource type="Script" path="res://scripts/village.gd" id="village"]
+[ext_resource type="Script" path="res://scripts/village_ground.gd" id="ground"]
+[ext_resource type="Script" path="res://scripts/village_building.gd" id="building"]
+[ext_resource type="Script" path="res://scripts/village_npc.gd" id="npc"]
+[ext_resource type="PackedScene" path="res://scenes/player.tscn" id="player"]
+[ext_resource type="Script" path="res://scenes/gold_hud.gd" id="gold"]
+[ext_resource type="PackedScene" path="res://player_inventory.tscn" id="inventory"]
+[ext_resource type="Script" path="res://scenes/skill_tree.gd" id="skill"]
+[ext_resource type="Font" path="res://assets/Fonts/Cinzel-VariableFont_wght.ttf" id="font"]
+[ext_resource type="Texture2D" path="res://assets/village/npcs/shadow.png" id="shadow"]
+[ext_resource type="Texture2D" path="res://assets/village/village_well.png" id="well"]
+[ext_resource type="Texture2D" path="res://assets/village/structures/guild_hall.png" id="house_guild_hall"]
+[ext_resource type="Texture2D" path="res://assets/village/structures/brick_house_2.png" id="house_brick_house_2"]
+[ext_resource type="Texture2D" path="res://assets/village/structures/wood_house_3.png" id="house_wood_house_3"]
+[ext_resource type="Texture2D" path="res://assets/village/structures/brick_house_3.png" id="house_brick_house_3"]
+[ext_resource type="Texture2D" path="res://assets/village/structures/wood_warehouse_2.png" id="house_wood_warehouse_2"]
+[ext_resource type="Texture2D" path="res://assets/village/structures/wood_house_1.png" id="house_wood_house_1"]
+[ext_resource type="Texture2D" path="res://assets/village/structures/brick_house_1.png" id="house_brick_house_1"]
+[ext_resource type="Texture2D" path="res://assets/village/structures/brick_warehouse_2.png" id="house_brick_warehouse_2"]
+[ext_resource type="Texture2D" path="res://assets/village/npcs/retired_knight.png" id="npc_retired_knight"]
+[ext_resource type="Texture2D" path="res://assets/village/npcs/night_watchman.png" id="npc_night_watchman"]
+[ext_resource type="Texture2D" path="res://assets/village/npcs/errand_boy.png" id="npc_errand_boy"]
+[ext_resource type="Texture2D" path="res://assets/village/npcs/midwife.png" id="npc_midwife"]
+[ext_resource type="Texture2D" path="res://assets/village/npcs/tavern_cook.png" id="npc_tavern_cook"]
+[ext_resource type="Texture2D" path="res://assets/village/npcs/potter.png" id="npc_potter"]
+[ext_resource type="Texture2D" path="res://assets/village/npcs/weaver.png" id="npc_weaver"]
+[ext_resource type="Texture2D" path="res://assets/village/npcs/ferryman.png" id="npc_ferryman"]
+[ext_resource type="Texture2D" path="res://assets/village/npcs/tinker.png" id="npc_tinker"]
+[ext_resource type="Texture2D" path="res://assets/village/npcs/old_man.png" id="npc_old_man"]
+[ext_resource type="Texture2D" path="res://assets/forest/tree_big_0.png" id="forest_tree_big_0"]
+[ext_resource type="Texture2D" path="res://assets/forest/tree_big_1.png" id="forest_tree_big_1"]
+[ext_resource type="Texture2D" path="res://assets/forest/tree_big_2.png" id="forest_tree_big_2"]
+[ext_resource type="Texture2D" path="res://assets/forest/tree_mid_0.png" id="forest_tree_mid_0"]
+[ext_resource type="Texture2D" path="res://assets/forest/pine.png" id="forest_pine"]
+[ext_resource type="Texture2D" path="res://assets/forest/flowers_0.png" id="forest_flowers_0"]
+[ext_resource type="Texture2D" path="res://assets/forest/flowers_1.png" id="forest_flowers_1"]
+[ext_resource type="Texture2D" path="res://assets/forest/flowers_2.png" id="forest_flowers_2"]
+[ext_resource type="Texture2D" path="res://assets/forest/flowers_3.png" id="forest_flowers_3"]
+[ext_resource type="Texture2D" path="res://assets/forest/flowers_4.png" id="forest_flowers_4"]
+[ext_resource type="Texture2D" path="res://assets/forest/flowers_5.png" id="forest_flowers_5"]
+[ext_resource type="Texture2D" path="res://assets/forest/tuft_0.png" id="forest_tuft_0"]
+[ext_resource type="Texture2D" path="res://assets/forest/tuft_1.png" id="forest_tuft_1"]
+[ext_resource type="Texture2D" path="res://assets/forest/tuft_2.png" id="forest_tuft_2"]
+[ext_resource type="Texture2D" path="res://assets/forest/tuft_3.png" id="forest_tuft_3"]
+[ext_resource type="Texture2D" path="res://assets/forest/tuft_4.png" id="forest_tuft_4"]
+[ext_resource type="Texture2D" path="res://assets/forest/tuft_5.png" id="forest_tuft_5"]
+[ext_resource type="Texture2D" path="res://assets/forest/tuft_6.png" id="forest_tuft_6"]
+[ext_resource type="Texture2D" path="res://assets/forest/grass_a.png" id="forest_grass_a"]
+[ext_resource type="Texture2D" path="res://assets/forest/bush_small.png" id="forest_bush_small"]
+[ext_resource type="Texture2D" path="res://assets/forest/lantern.png" id="forest_lantern"]
+[ext_resource type="Texture2D" path="res://assets/forest/crate_small.png" id="forest_crate_small"]
+[ext_resource type="Texture2D" path="res://assets/forest/barrel.png" id="forest_barrel"]
+[ext_resource type="Texture2D" path="res://assets/forest/sign.png" id="forest_sign"]
+[ext_resource type="Texture2D" path="res://assets/forest/rock_2.png" id="forest_rock_2"]
+
+[sub_resource type="RectangleShape2D" id="shape_GuildHall"]
+size = Vector2(159.78, 30.00)
+
+[sub_resource type="RectangleShape2D" id="shape_MillersCottage"]
+size = Vector2(91.32, 30.00)
+
+[sub_resource type="RectangleShape2D" id="shape_WeaversCottage"]
+size = Vector2(102.03, 30.00)
+
+[sub_resource type="RectangleShape2D" id="shape_PottersHouse"]
+size = Vector2(102.03, 30.00)
+
+[sub_resource type="RectangleShape2D" id="shape_Storehouse"]
+size = Vector2(89.16, 30.00)
+
+[sub_resource type="RectangleShape2D" id="shape_LanternInn"]
+size = Vector2(93.50, 30.00)
+
+[sub_resource type="RectangleShape2D" id="shape_WestCottage"]
+size = Vector2(90.20, 30.00)
+
+[sub_resource type="RectangleShape2D" id="shape_EastCottage"]
+size = Vector2(90.55, 30.00)
+
+[sub_resource type="RectangleShape2D" id="shape_Workshop"]
+size = Vector2(92.19, 30.00)
+
+[sub_resource type="RectangleShape2D" id="shape_npc"]
+size = Vector2(24, 14)
+
+[sub_resource type="RectangleShape2D" id="shape_tree"]
+size = Vector2(28, 15)
+
+[sub_resource type="RectangleShape2D" id="shape_prop"]
+size = Vector2(24, 14)
+
+[sub_resource type="RectangleShape2D" id="shape_well"]
+size = Vector2(62, 26)
+
+[sub_resource type="RectangleShape2D" id="wall_vertical"]
+size = Vector2(60, 1536)
+
+[sub_resource type="RectangleShape2D" id="wall_horizontal"]
+size = Vector2(2304, 60)
+
+[node name="BrackenfallVillage" type="Node2D"]
+script = ExtResource("village")
+
+[node name="Ground" type="Node2D" parent="."]
+texture_filter = 1
+texture_repeat = 2
+script = ExtResource("ground")
+
+[node name="World" type="Node2D" parent="."]
+y_sort_enabled = true
+
+[node name="Player" parent="World" instance=ExtResource("player")]
+position = Vector2(0, 240)
+
+[node name="VillageCamera" type="Camera2D" parent="World/Player"]
+offset = Vector2(0, -235)
+zoom = Vector2(0.7, 0.7)
+limit_left = -1152
+limit_top = -768
+limit_right = 1152
+limit_bottom = 768
+position_smoothing_enabled = true
+position_smoothing_speed = 7.0
+
+[node name="VillageWell" type="Node2D" parent="World"]
+position = Vector2(0, 160)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/VillageWell"]
+texture_filter = 1
+position = Vector2(-38, -96)
+texture = ExtResource("well")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/VillageWell"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/VillageWell/Body"]
+position = Vector2(0, -10)
+shape = SubResource("shape_well")
+
+[node name="GuildHall" type="Node2D" parent="World" groups=["village_building"]]
+position = Vector2(0.00, -160.00)
+script = ExtResource("building")
+display_name = "Adventurers' Guild"
+description = "The Adventurers' Guild. A fresh contract hangs beside the door."
+is_guild = true
+
+[node name="Sprite2D" type="Sprite2D" parent="World/GuildHall"]
+texture_filter = 1
+position = Vector2(-110.96, -224.20)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("house_guild_hall")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/GuildHall"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/GuildHall/Body"]
+position = Vector2(0, -12)
+shape = SubResource("shape_GuildHall")
+
+[node name="GuildSign" type="Label" parent="World/GuildHall"]
+offset_left = -145.0
+offset_top = -256.20
+offset_right = 145.0
+offset_bottom = -229.20
+theme_override_colors/font_color = Color(0.98, 0.87, 0.62, 1)
+theme_override_colors/font_outline_color = Color(0.12, 0.08, 0.04, 1)
+theme_override_constants/outline_size = 5
+theme_override_fonts/font = ExtResource("font")
+theme_override_font_sizes/font_size = 19
+text = "ADVENTURERS' GUILD"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="MillersCottage" type="Node2D" parent="World" groups=["village_building"]]
+position = Vector2(-690.00, -180.00)
+script = ExtResource("building")
+display_name = "Miller's Cottage"
+description = "A modest home with flour dust on its doorstep."
+is_guild = false
+
+[node name="Sprite2D" type="Sprite2D" parent="World/MillersCottage"]
+texture_filter = 1
+position = Vector2(-63.42, -176.40)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("house_brick_house_2")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/MillersCottage"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/MillersCottage/Body"]
+position = Vector2(0, -12)
+shape = SubResource("shape_MillersCottage")
+
+[node name="WeaversCottage" type="Node2D" parent="World" groups=["village_building"]]
+position = Vector2(-365.00, -210.00)
+script = ExtResource("building")
+display_name = "Weaver's Cottage"
+description = "A cottage full of woven cloth and warm lamplight."
+is_guild = false
+
+[node name="Sprite2D" type="Sprite2D" parent="World/WeaversCottage"]
+texture_filter = 1
+position = Vector2(-70.86, -205.72)
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("house_wood_house_3")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/WeaversCottage"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WeaversCottage/Body"]
+position = Vector2(0, -12)
+shape = SubResource("shape_WeaversCottage")
+
+[node name="PottersHouse" type="Node2D" parent="World" groups=["village_building"]]
+position = Vector2(380.00, -205.00)
+script = ExtResource("building")
+display_name = "Potter's House"
+description = "Fresh clay pots dry in the afternoon sun."
+is_guild = false
+
+[node name="Sprite2D" type="Sprite2D" parent="World/PottersHouse"]
+texture_filter = 1
+position = Vector2(-70.86, -202.76)
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("house_brick_house_3")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/PottersHouse"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/PottersHouse/Body"]
+position = Vector2(0, -12)
+shape = SubResource("shape_PottersHouse")
+
+[node name="Storehouse" type="Node2D" parent="World" groups=["village_building"]]
+position = Vector2(700.00, -155.00)
+script = ExtResource("building")
+display_name = "Storehouse"
+description = "Supplies for the village are stored here."
+is_guild = false
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Storehouse"]
+texture_filter = 1
+position = Vector2(-61.92, -172.00)
+scale = Vector2(0.43, 0.43)
+texture = ExtResource("house_wood_warehouse_2")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Storehouse"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Storehouse/Body"]
+position = Vector2(0, -12)
+shape = SubResource("shape_Storehouse")
+
+[node name="LanternInn" type="Node2D" parent="World" groups=["village_building"]]
+position = Vector2(-650.00, 240.00)
+script = ExtResource("building")
+display_name = "The Lantern Inn"
+description = "The inn is closed for now, but you can smell supper from the road."
+is_guild = false
+
+[node name="Sprite2D" type="Sprite2D" parent="World/LanternInn"]
+texture_filter = 1
+position = Vector2(-64.93, -180.60)
+scale = Vector2(0.43, 0.43)
+texture = ExtResource("house_brick_house_2")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/LanternInn"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/LanternInn/Body"]
+position = Vector2(0, -12)
+shape = SubResource("shape_LanternInn")
+
+[node name="WestCottage" type="Node2D" parent="World" groups=["village_building"]]
+position = Vector2(-340.00, 420.00)
+script = ExtResource("building")
+display_name = "West Cottage"
+description = "A quiet cottage beside the village road."
+is_guild = false
+
+[node name="Sprite2D" type="Sprite2D" parent="World/WestCottage"]
+texture_filter = 1
+position = Vector2(-62.64, -168.96)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("house_wood_house_1")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/WestCottage"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WestCottage/Body"]
+position = Vector2(0, -12)
+shape = SubResource("shape_WestCottage")
+
+[node name="EastCottage" type="Node2D" parent="World" groups=["village_building"]]
+position = Vector2(350.00, 420.00)
+script = ExtResource("building")
+display_name = "East Cottage"
+description = "A sturdy stone cottage near the south road."
+is_guild = false
+
+[node name="Sprite2D" type="Sprite2D" parent="World/EastCottage"]
+texture_filter = 1
+position = Vector2(-62.88, -177.60)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("house_brick_house_1")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/EastCottage"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/EastCottage/Body"]
+position = Vector2(0, -12)
+shape = SubResource("shape_EastCottage")
+
+[node name="Workshop" type="Node2D" parent="World" groups=["village_building"]]
+position = Vector2(650.00, 245.00)
+script = ExtResource("building")
+display_name = "Workshop"
+description = "Tools and spare parts are stacked beside the workshop."
+is_guild = false
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Workshop"]
+texture_filter = 1
+position = Vector2(-64.02, -179.52)
+scale = Vector2(0.44, 0.44)
+texture = ExtResource("house_brick_warehouse_2")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Workshop"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Workshop/Body"]
+position = Vector2(0, -12)
+shape = SubResource("shape_Workshop")
+
+[node name="Guildmaster" type="Node2D" parent="World" groups=["village_npc"]]
+position = Vector2(105.00, -85.00)
+script = ExtResource("npc")
+display_name = "Guildmaster Roderic"
+quest_role = "guildmaster"
+dialogue = "The guild keeps the roads safe. There is always work for a willing knight."
+patrol_distance = 0.0
+phase = 0.1
+
+[node name="Shadow" type="Sprite2D" parent="World/Guildmaster"]
+texture_filter = 1
+position = Vector2(0, -1)
+texture = ExtResource("shadow")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Guildmaster"]
+texture_filter = 1
+position = Vector2(-23.85, -65.70)
+scale = Vector2(0.90, 0.90)
+texture = ExtResource("npc_retired_knight")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Guildmaster"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Guildmaster/Body"]
+position = Vector2(0, -6)
+shape = SubResource("shape_npc")
+
+[node name="NameTag" type="Label" parent="World/Guildmaster"]
+visible = false
+offset_left = -130
+offset_top = -99.70
+offset_right = 130
+offset_bottom = -71.70
+theme_override_colors/font_color = Color(1, 0.91, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.03, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Guildmaster Roderic"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Watchman" type="Node2D" parent="World" groups=["village_npc"]]
+position = Vector2(0.00, 570.00)
+script = ExtResource("npc")
+display_name = "Night Watchman"
+quest_role = "watchman"
+dialogue = "I watch the south gate. The road is quiet today."
+patrol_distance = 12.0
+phase = 0.5
+
+[node name="Shadow" type="Sprite2D" parent="World/Watchman"]
+texture_filter = 1
+position = Vector2(0, -1)
+texture = ExtResource("shadow")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Watchman"]
+texture_filter = 1
+position = Vector2(-30.15, -64.80)
+scale = Vector2(0.90, 0.90)
+texture = ExtResource("npc_night_watchman")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Watchman"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Watchman/Body"]
+position = Vector2(0, -6)
+shape = SubResource("shape_npc")
+
+[node name="NameTag" type="Label" parent="World/Watchman"]
+visible = false
+offset_left = -130
+offset_top = -98.80
+offset_right = 130
+offset_bottom = -70.80
+theme_override_colors/font_color = Color(1, 0.91, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.03, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Night Watchman"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="ErrandBoy" type="Node2D" parent="World" groups=["village_npc"]]
+position = Vector2(175.00, 220.00)
+script = ExtResource("npc")
+display_name = "Errand Boy"
+quest_role = "none"
+dialogue = "One delivery for the inn, another for the guild. I never stop!"
+patrol_distance = 35.0
+phase = 1.1
+
+[node name="Shadow" type="Sprite2D" parent="World/ErrandBoy"]
+texture_filter = 1
+position = Vector2(0, -1)
+texture = ExtResource("shadow")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/ErrandBoy"]
+texture_filter = 1
+position = Vector2(-15.75, -64.80)
+scale = Vector2(0.90, 0.90)
+texture = ExtResource("npc_errand_boy")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/ErrandBoy"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/ErrandBoy/Body"]
+position = Vector2(0, -6)
+shape = SubResource("shape_npc")
+
+[node name="NameTag" type="Label" parent="World/ErrandBoy"]
+visible = false
+offset_left = -130
+offset_top = -98.80
+offset_right = 130
+offset_bottom = -70.80
+theme_override_colors/font_color = Color(1, 0.91, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.03, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Errand Boy"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Midwife" type="Node2D" parent="World" groups=["village_npc"]]
+position = Vector2(-340.00, 305.00)
+script = ExtResource("npc")
+display_name = "Midwife"
+quest_role = "none"
+dialogue = "A little rest and a warm meal can work wonders."
+patrol_distance = 10.0
+phase = 2.3
+
+[node name="Shadow" type="Sprite2D" parent="World/Midwife"]
+texture_filter = 1
+position = Vector2(0, -1)
+texture = ExtResource("shadow")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Midwife"]
+texture_filter = 1
+position = Vector2(-19.80, -61.20)
+scale = Vector2(0.90, 0.90)
+texture = ExtResource("npc_midwife")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Midwife"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Midwife/Body"]
+position = Vector2(0, -6)
+shape = SubResource("shape_npc")
+
+[node name="NameTag" type="Label" parent="World/Midwife"]
+visible = false
+offset_left = -130
+offset_top = -95.20
+offset_right = 130
+offset_bottom = -67.20
+theme_override_colors/font_color = Color(1, 0.91, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.03, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Midwife"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="TavernCook" type="Node2D" parent="World" groups=["village_npc"]]
+position = Vector2(-590.00, 315.00)
+script = ExtResource("npc")
+display_name = "Tavern Cook"
+quest_role = "none"
+dialogue = "The Lantern Inn will have a hearty stew ready before sundown."
+patrol_distance = 0.0
+phase = 1.8
+
+[node name="Shadow" type="Sprite2D" parent="World/TavernCook"]
+texture_filter = 1
+position = Vector2(0, -1)
+texture = ExtResource("shadow")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/TavernCook"]
+texture_filter = 1
+position = Vector2(-29.25, -63.00)
+scale = Vector2(0.90, 0.90)
+texture = ExtResource("npc_tavern_cook")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/TavernCook"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/TavernCook/Body"]
+position = Vector2(0, -6)
+shape = SubResource("shape_npc")
+
+[node name="NameTag" type="Label" parent="World/TavernCook"]
+visible = false
+offset_left = -130
+offset_top = -97.00
+offset_right = 130
+offset_bottom = -69.00
+theme_override_colors/font_color = Color(1, 0.91, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.03, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Tavern Cook"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Potter" type="Node2D" parent="World" groups=["village_npc"]]
+position = Vector2(440.00, -70.00)
+script = ExtResource("npc")
+display_name = "Potter"
+quest_role = "none"
+dialogue = "Good clay and a patient hand: that is the whole secret."
+patrol_distance = 9.0
+phase = 1.5
+
+[node name="Shadow" type="Sprite2D" parent="World/Potter"]
+texture_filter = 1
+position = Vector2(0, -1)
+texture = ExtResource("shadow")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Potter"]
+texture_filter = 1
+position = Vector2(-19.80, -65.70)
+scale = Vector2(0.90, 0.90)
+texture = ExtResource("npc_potter")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Potter"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Potter/Body"]
+position = Vector2(0, -6)
+shape = SubResource("shape_npc")
+
+[node name="NameTag" type="Label" parent="World/Potter"]
+visible = false
+offset_left = -130
+offset_top = -99.70
+offset_right = 130
+offset_bottom = -71.70
+theme_override_colors/font_color = Color(1, 0.91, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.03, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Potter"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Weaver" type="Node2D" parent="World" groups=["village_npc"]]
+position = Vector2(-415.00, -70.00)
+script = ExtResource("npc")
+display_name = "Weaver"
+quest_role = "none"
+dialogue = "Every thread has its place. Villages are much the same."
+patrol_distance = 0.0
+phase = 2.5
+
+[node name="Shadow" type="Sprite2D" parent="World/Weaver"]
+texture_filter = 1
+position = Vector2(0, -1)
+texture = ExtResource("shadow")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Weaver"]
+texture_filter = 1
+position = Vector2(-19.35, -64.80)
+scale = Vector2(0.90, 0.90)
+texture = ExtResource("npc_weaver")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Weaver"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Weaver/Body"]
+position = Vector2(0, -6)
+shape = SubResource("shape_npc")
+
+[node name="NameTag" type="Label" parent="World/Weaver"]
+visible = false
+offset_left = -130
+offset_top = -98.80
+offset_right = 130
+offset_bottom = -70.80
+theme_override_colors/font_color = Color(1, 0.91, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.03, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Weaver"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Ferryman" type="Node2D" parent="World" groups=["village_npc"]]
+position = Vector2(460.00, 545.00)
+script = ExtResource("npc")
+display_name = "Ferryman"
+quest_role = "none"
+dialogue = "If you follow the old road, you will reach the river by dusk."
+patrol_distance = 20.0
+phase = 0.9
+
+[node name="Shadow" type="Sprite2D" parent="World/Ferryman"]
+texture_filter = 1
+position = Vector2(0, -1)
+texture = ExtResource("shadow")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Ferryman"]
+texture_filter = 1
+position = Vector2(-33.75, -66.60)
+scale = Vector2(0.90, 0.90)
+texture = ExtResource("npc_ferryman")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Ferryman"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Ferryman/Body"]
+position = Vector2(0, -6)
+shape = SubResource("shape_npc")
+
+[node name="NameTag" type="Label" parent="World/Ferryman"]
+visible = false
+offset_left = -130
+offset_top = -100.60
+offset_right = 130
+offset_bottom = -72.60
+theme_override_colors/font_color = Color(1, 0.91, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.03, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Ferryman"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="Tinker" type="Node2D" parent="World" groups=["village_npc"]]
+position = Vector2(695.00, 330.00)
+script = ExtResource("npc")
+display_name = "Tinker"
+quest_role = "none"
+dialogue = "If it rattles, bends or squeaks, I can probably fix it."
+patrol_distance = 15.0
+phase = 3.0
+
+[node name="Shadow" type="Sprite2D" parent="World/Tinker"]
+texture_filter = 1
+position = Vector2(0, -1)
+texture = ExtResource("shadow")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tinker"]
+texture_filter = 1
+position = Vector2(-31.50, -64.80)
+scale = Vector2(0.90, 0.90)
+texture = ExtResource("npc_tinker")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tinker"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tinker/Body"]
+position = Vector2(0, -6)
+shape = SubResource("shape_npc")
+
+[node name="NameTag" type="Label" parent="World/Tinker"]
+visible = false
+offset_left = -130
+offset_top = -98.80
+offset_right = 130
+offset_bottom = -70.80
+theme_override_colors/font_color = Color(1, 0.91, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.03, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Tinker"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="OldMan" type="Node2D" parent="World" groups=["village_npc"]]
+position = Vector2(-785.00, -55.00)
+script = ExtResource("npc")
+display_name = "Old Man"
+quest_role = "none"
+dialogue = "Brackenfall has stood through worse nights than this one, knight."
+patrol_distance = 0.0
+phase = 0.2
+
+[node name="Shadow" type="Sprite2D" parent="World/OldMan"]
+texture_filter = 1
+position = Vector2(0, -1)
+texture = ExtResource("shadow")
+
+[node name="Sprite2D" type="Sprite2D" parent="World/OldMan"]
+texture_filter = 1
+position = Vector2(-25.20, -67.50)
+scale = Vector2(0.90, 0.90)
+texture = ExtResource("npc_old_man")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/OldMan"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/OldMan/Body"]
+position = Vector2(0, -6)
+shape = SubResource("shape_npc")
+
+[node name="NameTag" type="Label" parent="World/OldMan"]
+visible = false
+offset_left = -130
+offset_top = -101.50
+offset_right = 130
+offset_bottom = -73.50
+theme_override_colors/font_color = Color(1, 0.91, 0.72, 1)
+theme_override_colors/font_outline_color = Color(0.08, 0.06, 0.03, 1)
+theme_override_constants/outline_size = 4
+theme_override_font_sizes/font_size = 18
+text = "Old Man"
+horizontal_alignment = 1
+mouse_filter = 2
+
+[node name="GroundDecor000" type="Sprite2D" parent="Ground"]
+position = Vector2(180.00, 522.00)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("forest_tuft_5")
+
+[node name="GroundDecor001" type="Sprite2D" parent="Ground"]
+position = Vector2(-738.00, 500.00)
+scale = Vector2(0.50, 0.50)
+texture = ExtResource("forest_flowers_1")
+
+[node name="GroundDecor002" type="Sprite2D" parent="Ground"]
+position = Vector2(197.00, -27.00)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("forest_flowers_2")
+
+[node name="GroundDecor003" type="Sprite2D" parent="Ground"]
+position = Vector2(259.00, 535.00)
+scale = Vector2(0.39, 0.39)
+texture = ExtResource("forest_tuft_1")
+
+[node name="GroundDecor004" type="Sprite2D" parent="Ground"]
+position = Vector2(-325.00, 556.00)
+scale = Vector2(0.53, 0.53)
+texture = ExtResource("forest_tuft_5")
+
+[node name="GroundDecor005" type="Sprite2D" parent="Ground"]
+position = Vector2(-466.00, 506.00)
+scale = Vector2(0.40, 0.40)
+texture = ExtResource("forest_tuft_3")
+
+[node name="GroundDecor006" type="Sprite2D" parent="Ground"]
+position = Vector2(-991.00, -237.00)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("forest_tuft_1")
+
+[node name="GroundDecor007" type="Sprite2D" parent="Ground"]
+position = Vector2(749.00, 24.00)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("forest_flowers_2")
+
+[node name="GroundDecor008" type="Sprite2D" parent="Ground"]
+position = Vector2(169.00, 433.00)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("forest_flowers_1")
+
+[node name="GroundDecor009" type="Sprite2D" parent="Ground"]
+position = Vector2(-655.00, 602.00)
+scale = Vector2(0.47, 0.47)
+texture = ExtResource("forest_tuft_4")
+
+[node name="GroundDecor010" type="Sprite2D" parent="Ground"]
+position = Vector2(279.00, 69.00)
+scale = Vector2(0.53, 0.53)
+texture = ExtResource("forest_tuft_6")
+
+[node name="GroundDecor011" type="Sprite2D" parent="Ground"]
+position = Vector2(-849.00, -181.00)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("forest_tuft_2")
+
+[node name="GroundDecor012" type="Sprite2D" parent="Ground"]
+position = Vector2(622.00, -262.00)
+scale = Vector2(0.49, 0.49)
+texture = ExtResource("forest_tuft_5")
+
+[node name="GroundDecor013" type="Sprite2D" parent="Ground"]
+position = Vector2(-998.00, -525.00)
+scale = Vector2(0.43, 0.43)
+texture = ExtResource("forest_grass_a")
+
+[node name="GroundDecor014" type="Sprite2D" parent="Ground"]
+position = Vector2(478.00, -63.00)
+scale = Vector2(0.50, 0.50)
+texture = ExtResource("forest_tuft_4")
+
+[node name="GroundDecor015" type="Sprite2D" parent="Ground"]
+position = Vector2(869.00, -551.00)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("forest_flowers_1")
+
+[node name="GroundDecor016" type="Sprite2D" parent="Ground"]
+position = Vector2(267.00, 621.00)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("forest_tuft_2")
+
+[node name="GroundDecor017" type="Sprite2D" parent="Ground"]
+position = Vector2(925.00, -418.00)
+scale = Vector2(0.51, 0.51)
+texture = ExtResource("forest_tuft_3")
+
+[node name="GroundDecor018" type="Sprite2D" parent="Ground"]
+position = Vector2(-173.00, 259.00)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("forest_tuft_5")
+
+[node name="GroundDecor019" type="Sprite2D" parent="Ground"]
+position = Vector2(179.00, -302.00)
+scale = Vector2(0.39, 0.39)
+texture = ExtResource("forest_tuft_0")
+
+[node name="GroundDecor020" type="Sprite2D" parent="Ground"]
+position = Vector2(473.00, -9.00)
+scale = Vector2(0.47, 0.47)
+texture = ExtResource("forest_tuft_5")
+
+[node name="GroundDecor021" type="Sprite2D" parent="Ground"]
+position = Vector2(399.00, -539.00)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("forest_flowers_2")
+
+[node name="GroundDecor022" type="Sprite2D" parent="Ground"]
+position = Vector2(-763.00, -390.00)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("forest_tuft_6")
+
+[node name="GroundDecor023" type="Sprite2D" parent="Ground"]
+position = Vector2(624.00, 447.00)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("forest_tuft_1")
+
+[node name="GroundDecor024" type="Sprite2D" parent="Ground"]
+position = Vector2(-194.00, -200.00)
+scale = Vector2(0.47, 0.47)
+texture = ExtResource("forest_tuft_1")
+
+[node name="GroundDecor025" type="Sprite2D" parent="Ground"]
+position = Vector2(781.00, 474.00)
+scale = Vector2(0.43, 0.43)
+texture = ExtResource("forest_tuft_1")
+
+[node name="GroundDecor026" type="Sprite2D" parent="Ground"]
+position = Vector2(-545.00, -539.00)
+scale = Vector2(0.49, 0.49)
+texture = ExtResource("forest_flowers_0")
+
+[node name="GroundDecor027" type="Sprite2D" parent="Ground"]
+position = Vector2(368.00, -54.00)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("forest_flowers_4")
+
+[node name="GroundDecor028" type="Sprite2D" parent="Ground"]
+position = Vector2(673.00, 62.00)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("forest_tuft_2")
+
+[node name="GroundDecor029" type="Sprite2D" parent="Ground"]
+position = Vector2(-634.00, 42.00)
+scale = Vector2(0.51, 0.51)
+texture = ExtResource("forest_flowers_0")
+
+[node name="GroundDecor030" type="Sprite2D" parent="Ground"]
+position = Vector2(576.00, 606.00)
+scale = Vector2(0.47, 0.47)
+texture = ExtResource("forest_flowers_4")
+
+[node name="GroundDecor031" type="Sprite2D" parent="Ground"]
+position = Vector2(694.00, -316.00)
+scale = Vector2(0.53, 0.53)
+texture = ExtResource("forest_flowers_2")
+
+[node name="GroundDecor032" type="Sprite2D" parent="Ground"]
+position = Vector2(573.00, -640.00)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("forest_tuft_2")
+
+[node name="GroundDecor033" type="Sprite2D" parent="Ground"]
+position = Vector2(-956.00, -63.00)
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("forest_flowers_4")
+
+[node name="GroundDecor034" type="Sprite2D" parent="Ground"]
+position = Vector2(797.00, -236.00)
+scale = Vector2(0.40, 0.40)
+texture = ExtResource("forest_flowers_3")
+
+[node name="GroundDecor035" type="Sprite2D" parent="Ground"]
+position = Vector2(-905.00, -204.00)
+scale = Vector2(0.49, 0.49)
+texture = ExtResource("forest_flowers_3")
+
+[node name="GroundDecor036" type="Sprite2D" parent="Ground"]
+position = Vector2(-116.00, 644.00)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("forest_tuft_3")
+
+[node name="GroundDecor037" type="Sprite2D" parent="Ground"]
+position = Vector2(-988.00, 447.00)
+scale = Vector2(0.43, 0.43)
+texture = ExtResource("forest_tuft_2")
+
+[node name="GroundDecor038" type="Sprite2D" parent="Ground"]
+position = Vector2(-937.00, -327.00)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("forest_grass_a")
+
+[node name="GroundDecor039" type="Sprite2D" parent="Ground"]
+position = Vector2(793.00, 273.00)
+scale = Vector2(0.41, 0.41)
+texture = ExtResource("forest_flowers_4")
+
+[node name="GroundDecor040" type="Sprite2D" parent="Ground"]
+position = Vector2(892.00, 321.00)
+scale = Vector2(0.40, 0.40)
+texture = ExtResource("forest_tuft_6")
+
+[node name="GroundDecor041" type="Sprite2D" parent="Ground"]
+position = Vector2(138.00, 264.00)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("forest_tuft_4")
+
+[node name="GroundDecor042" type="Sprite2D" parent="Ground"]
+position = Vector2(-349.00, 659.00)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("forest_flowers_3")
+
+[node name="GroundDecor043" type="Sprite2D" parent="Ground"]
+position = Vector2(-957.00, 505.00)
+scale = Vector2(0.50, 0.50)
+texture = ExtResource("forest_flowers_0")
+
+[node name="GroundDecor044" type="Sprite2D" parent="Ground"]
+position = Vector2(-337.00, -604.00)
+scale = Vector2(0.49, 0.49)
+texture = ExtResource("forest_tuft_6")
+
+[node name="GroundDecor045" type="Sprite2D" parent="Ground"]
+position = Vector2(-700.00, 660.00)
+scale = Vector2(0.53, 0.53)
+texture = ExtResource("forest_tuft_3")
+
+[node name="GroundDecor046" type="Sprite2D" parent="Ground"]
+position = Vector2(-406.00, -479.00)
+scale = Vector2(0.44, 0.44)
+texture = ExtResource("forest_tuft_0")
+
+[node name="GroundDecor047" type="Sprite2D" parent="Ground"]
+position = Vector2(-665.00, -440.00)
+scale = Vector2(0.50, 0.50)
+texture = ExtResource("forest_flowers_4")
+
+[node name="GroundDecor048" type="Sprite2D" parent="Ground"]
+position = Vector2(-491.00, 344.00)
+scale = Vector2(0.50, 0.50)
+texture = ExtResource("forest_flowers_0")
+
+[node name="GroundDecor049" type="Sprite2D" parent="Ground"]
+position = Vector2(401.00, -352.00)
+scale = Vector2(0.53, 0.53)
+texture = ExtResource("forest_grass_a")
+
+[node name="GroundDecor050" type="Sprite2D" parent="Ground"]
+position = Vector2(-511.00, -598.00)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("forest_tuft_5")
+
+[node name="GroundDecor051" type="Sprite2D" parent="Ground"]
+position = Vector2(-594.00, 653.00)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("forest_flowers_2")
+
+[node name="GroundDecor052" type="Sprite2D" parent="Ground"]
+position = Vector2(307.00, 76.00)
+scale = Vector2(0.50, 0.50)
+texture = ExtResource("forest_flowers_4")
+
+[node name="GroundDecor053" type="Sprite2D" parent="Ground"]
+position = Vector2(-159.00, -537.00)
+scale = Vector2(0.40, 0.40)
+texture = ExtResource("forest_tuft_3")
+
+[node name="GroundDecor054" type="Sprite2D" parent="Ground"]
+position = Vector2(-491.00, -593.00)
+scale = Vector2(0.51, 0.51)
+texture = ExtResource("forest_flowers_5")
+
+[node name="GroundDecor055" type="Sprite2D" parent="Ground"]
+position = Vector2(755.00, 40.00)
+scale = Vector2(0.44, 0.44)
+texture = ExtResource("forest_flowers_5")
+
+[node name="GroundDecor056" type="Sprite2D" parent="Ground"]
+position = Vector2(881.00, 549.00)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("forest_tuft_0")
+
+[node name="GroundDecor057" type="Sprite2D" parent="Ground"]
+position = Vector2(485.00, 369.00)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("forest_grass_a")
+
+[node name="GroundDecor058" type="Sprite2D" parent="Ground"]
+position = Vector2(712.00, -502.00)
+scale = Vector2(0.40, 0.40)
+texture = ExtResource("forest_flowers_3")
+
+[node name="GroundDecor059" type="Sprite2D" parent="Ground"]
+position = Vector2(520.00, 73.00)
+scale = Vector2(0.47, 0.47)
+texture = ExtResource("forest_flowers_4")
+
+[node name="GroundDecor060" type="Sprite2D" parent="Ground"]
+position = Vector2(629.00, -395.00)
+scale = Vector2(0.39, 0.39)
+texture = ExtResource("forest_grass_a")
+
+[node name="GroundDecor061" type="Sprite2D" parent="Ground"]
+position = Vector2(-788.00, 370.00)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("forest_flowers_3")
+
+[node name="GroundDecor062" type="Sprite2D" parent="Ground"]
+position = Vector2(-462.00, -334.00)
+scale = Vector2(0.49, 0.49)
+texture = ExtResource("forest_tuft_1")
+
+[node name="GroundDecor063" type="Sprite2D" parent="Ground"]
+position = Vector2(-586.00, 613.00)
+scale = Vector2(0.43, 0.43)
+texture = ExtResource("forest_flowers_4")
+
+[node name="GroundDecor064" type="Sprite2D" parent="Ground"]
+position = Vector2(770.00, -291.00)
+scale = Vector2(0.49, 0.49)
+texture = ExtResource("forest_grass_a")
+
+[node name="GroundDecor065" type="Sprite2D" parent="Ground"]
+position = Vector2(-166.00, -571.00)
+scale = Vector2(0.53, 0.53)
+texture = ExtResource("forest_tuft_6")
+
+[node name="GroundDecor066" type="Sprite2D" parent="Ground"]
+position = Vector2(-255.00, -286.00)
+scale = Vector2(0.50, 0.50)
+texture = ExtResource("forest_flowers_3")
+
+[node name="GroundDecor067" type="Sprite2D" parent="Ground"]
+position = Vector2(-305.00, -457.00)
+scale = Vector2(0.41, 0.41)
+texture = ExtResource("forest_tuft_3")
+
+[node name="GroundDecor068" type="Sprite2D" parent="Ground"]
+position = Vector2(-766.00, 336.00)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("forest_grass_a")
+
+[node name="GroundDecor069" type="Sprite2D" parent="Ground"]
+position = Vector2(240.00, -417.00)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("forest_flowers_4")
+
+[node name="GroundDecor070" type="Sprite2D" parent="Ground"]
+position = Vector2(-402.00, -468.00)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("forest_tuft_5")
+
+[node name="GroundDecor071" type="Sprite2D" parent="Ground"]
+position = Vector2(456.00, -28.00)
+scale = Vector2(0.47, 0.47)
+texture = ExtResource("forest_tuft_2")
+
+[node name="GroundDecor072" type="Sprite2D" parent="Ground"]
+position = Vector2(-272.00, -121.00)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("forest_flowers_3")
+
+[node name="GroundDecor073" type="Sprite2D" parent="Ground"]
+position = Vector2(836.00, -467.00)
+scale = Vector2(0.50, 0.50)
+texture = ExtResource("forest_tuft_3")
+
+[node name="GroundDecor074" type="Sprite2D" parent="Ground"]
+position = Vector2(-477.00, 44.00)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("forest_tuft_2")
+
+[node name="GroundDecor075" type="Sprite2D" parent="Ground"]
+position = Vector2(-625.00, -293.00)
+scale = Vector2(0.44, 0.44)
+texture = ExtResource("forest_tuft_1")
+
+[node name="GroundDecor076" type="Sprite2D" parent="Ground"]
+position = Vector2(-248.00, -582.00)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("forest_flowers_1")
+
+[node name="GroundDecor077" type="Sprite2D" parent="Ground"]
+position = Vector2(-1020.00, -34.00)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("forest_tuft_2")
+
+[node name="GroundDecor078" type="Sprite2D" parent="Ground"]
+position = Vector2(-980.00, -608.00)
+scale = Vector2(0.47, 0.47)
+texture = ExtResource("forest_tuft_4")
+
+[node name="GroundDecor079" type="Sprite2D" parent="Ground"]
+position = Vector2(-219.00, 531.00)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("forest_flowers_0")
+
+[node name="GroundDecor080" type="Sprite2D" parent="Ground"]
+position = Vector2(774.00, -645.00)
+scale = Vector2(0.40, 0.40)
+texture = ExtResource("forest_flowers_4")
+
+[node name="GroundDecor081" type="Sprite2D" parent="Ground"]
+position = Vector2(-270.00, -79.00)
+scale = Vector2(0.43, 0.43)
+texture = ExtResource("forest_tuft_2")
+
+[node name="GroundDecor082" type="Sprite2D" parent="Ground"]
+position = Vector2(908.00, 80.00)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("forest_flowers_3")
+
+[node name="GroundDecor083" type="Sprite2D" parent="Ground"]
+position = Vector2(-345.00, -36.00)
+scale = Vector2(0.45, 0.45)
+texture = ExtResource("forest_flowers_3")
+
+[node name="GroundDecor084" type="Sprite2D" parent="Ground"]
+position = Vector2(410.00, 44.00)
+scale = Vector2(0.35, 0.35)
+texture = ExtResource("forest_tuft_2")
+
+[node name="GroundDecor085" type="Sprite2D" parent="Ground"]
+position = Vector2(765.00, -461.00)
+scale = Vector2(0.41, 0.41)
+texture = ExtResource("forest_tuft_1")
+
+[node name="GroundDecor086" type="Sprite2D" parent="Ground"]
+position = Vector2(540.00, -229.00)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("forest_tuft_5")
+
+[node name="GroundDecor087" type="Sprite2D" parent="Ground"]
+position = Vector2(-646.00, 549.00)
+scale = Vector2(0.43, 0.43)
+texture = ExtResource("forest_tuft_3")
+
+[node name="GroundDecor088" type="Sprite2D" parent="Ground"]
+position = Vector2(321.00, -595.00)
+scale = Vector2(0.43, 0.43)
+texture = ExtResource("forest_flowers_2")
+
+[node name="GroundDecor089" type="Sprite2D" parent="Ground"]
+position = Vector2(-332.00, -437.00)
+scale = Vector2(0.41, 0.41)
+texture = ExtResource("forest_tuft_1")
+
+[node name="GroundDecor090" type="Sprite2D" parent="Ground"]
+position = Vector2(122.00, -523.00)
+scale = Vector2(0.51, 0.51)
+texture = ExtResource("forest_tuft_1")
+
+[node name="GroundDecor091" type="Sprite2D" parent="Ground"]
+position = Vector2(369.00, -438.00)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("forest_tuft_5")
+
+[node name="GroundDecor092" type="Sprite2D" parent="Ground"]
+position = Vector2(434.00, -526.00)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("forest_flowers_0")
+
+[node name="GroundDecor093" type="Sprite2D" parent="Ground"]
+position = Vector2(765.00, 69.00)
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("forest_flowers_5")
+
+[node name="GroundDecor094" type="Sprite2D" parent="Ground"]
+position = Vector2(-159.00, -318.00)
+scale = Vector2(0.40, 0.40)
+texture = ExtResource("forest_flowers_0")
+
+[node name="GroundDecor095" type="Sprite2D" parent="Ground"]
+position = Vector2(145.00, -595.00)
+scale = Vector2(0.50, 0.50)
+texture = ExtResource("forest_tuft_4")
+
+[node name="GroundDecor096" type="Sprite2D" parent="Ground"]
+position = Vector2(-840.00, -573.00)
+scale = Vector2(0.43, 0.43)
+texture = ExtResource("forest_flowers_0")
+
+[node name="GroundDecor097" type="Sprite2D" parent="Ground"]
+position = Vector2(-899.00, -39.00)
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("forest_tuft_2")
+
+[node name="GroundDecor098" type="Sprite2D" parent="Ground"]
+position = Vector2(808.00, -343.00)
+scale = Vector2(0.41, 0.41)
+texture = ExtResource("forest_flowers_4")
+
+[node name="GroundDecor099" type="Sprite2D" parent="Ground"]
+position = Vector2(226.00, -92.00)
+scale = Vector2(0.50, 0.50)
+texture = ExtResource("forest_flowers_1")
+
+[node name="GroundDecor100" type="Sprite2D" parent="Ground"]
+position = Vector2(736.00, -467.00)
+scale = Vector2(0.40, 0.40)
+texture = ExtResource("forest_grass_a")
+
+[node name="GroundDecor101" type="Sprite2D" parent="Ground"]
+position = Vector2(-856.00, -140.00)
+scale = Vector2(0.40, 0.40)
+texture = ExtResource("forest_tuft_5")
+
+[node name="GroundDecor102" type="Sprite2D" parent="Ground"]
+position = Vector2(783.00, 362.00)
+scale = Vector2(0.37, 0.37)
+texture = ExtResource("forest_tuft_2")
+
+[node name="GroundDecor103" type="Sprite2D" parent="Ground"]
+position = Vector2(-579.00, 644.00)
+scale = Vector2(0.39, 0.39)
+texture = ExtResource("forest_tuft_6")
+
+[node name="GroundDecor104" type="Sprite2D" parent="Ground"]
+position = Vector2(-638.00, 49.00)
+scale = Vector2(0.48, 0.48)
+texture = ExtResource("forest_flowers_0")
+
+[node name="GroundDecor105" type="Sprite2D" parent="Ground"]
+position = Vector2(120.00, 319.00)
+scale = Vector2(0.34, 0.34)
+texture = ExtResource("forest_tuft_5")
+
+[node name="GroundDecor106" type="Sprite2D" parent="Ground"]
+position = Vector2(226.00, 463.00)
+scale = Vector2(0.46, 0.46)
+texture = ExtResource("forest_tuft_4")
+
+[node name="GroundDecor107" type="Sprite2D" parent="Ground"]
+position = Vector2(186.00, -445.00)
+scale = Vector2(0.38, 0.38)
+texture = ExtResource("forest_flowers_5")
+
+[node name="GroundDecor108" type="Sprite2D" parent="Ground"]
+position = Vector2(-470.00, -24.00)
+scale = Vector2(0.41, 0.41)
+texture = ExtResource("forest_tuft_3")
+
+[node name="GroundDecor109" type="Sprite2D" parent="Ground"]
+position = Vector2(347.00, -562.00)
+scale = Vector2(0.42, 0.42)
+texture = ExtResource("forest_tuft_5")
+
+[node name="GroundDecor110" type="Sprite2D" parent="Ground"]
+position = Vector2(-618.00, -642.00)
+scale = Vector2(0.41, 0.41)
+texture = ExtResource("forest_tuft_0")
+
+[node name="GroundDecor111" type="Sprite2D" parent="Ground"]
+position = Vector2(-523.00, -544.00)
+scale = Vector2(0.49, 0.49)
+texture = ExtResource("forest_flowers_5")
+
+[node name="GroundDecor112" type="Sprite2D" parent="Ground"]
+position = Vector2(-950.00, -580.00)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("forest_tuft_6")
+
+[node name="GroundDecor113" type="Sprite2D" parent="Ground"]
+position = Vector2(-911.00, -481.00)
+scale = Vector2(0.51, 0.51)
+texture = ExtResource("forest_tuft_0")
+
+[node name="GroundDecor114" type="Sprite2D" parent="Ground"]
+position = Vector2(1021.00, -17.00)
+scale = Vector2(0.40, 0.40)
+texture = ExtResource("forest_tuft_5")
+
+[node name="GroundDecor115" type="Sprite2D" parent="Ground"]
+position = Vector2(-1000.00, 355.00)
+scale = Vector2(0.36, 0.36)
+texture = ExtResource("forest_flowers_3")
+
+[node name="Tree00" type="Node2D" parent="World"]
+position = Vector2(-987.00, -662.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree00"]
+texture_filter = 1
+position = Vector2(-35.68, -138.36)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("forest_pine")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree00"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree00/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree01" type="Node2D" parent="World"]
+position = Vector2(-1018.00, 672.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree01"]
+texture_filter = 1
+position = Vector2(-49.74, -149.51)
+scale = Vector2(0.57, 0.57)
+texture = ExtResource("forest_tree_big_0")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree01"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree01/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree02" type="Node2D" parent="World"]
+position = Vector2(-821.00, -659.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree02"]
+texture_filter = 1
+position = Vector2(-32.87, -87.15)
+scale = Vector2(0.50, 0.50)
+texture = ExtResource("forest_tree_mid_0")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree02"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree02/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree03" type="Node2D" parent="World"]
+position = Vector2(-818.00, 687.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree03"]
+texture_filter = 1
+position = Vector2(-39.21, -103.96)
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("forest_tree_mid_0")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree03"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree03/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree04" type="Node2D" parent="World"]
+position = Vector2(-633.00, -666.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree04"]
+texture_filter = 1
+position = Vector2(-38.21, -101.30)
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("forest_tree_mid_0")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree04"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree04/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree05" type="Node2D" parent="World"]
+position = Vector2(-637.00, 692.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree05"]
+texture_filter = 1
+position = Vector2(-56.17, -134.81)
+scale = Vector2(0.53, 0.53)
+texture = ExtResource("forest_tree_big_2")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree05"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree05/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree06" type="Node2D" parent="World"]
+position = Vector2(-474.00, -659.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree06"]
+texture_filter = 1
+position = Vector2(-34.40, -133.39)
+scale = Vector2(0.53, 0.53)
+texture = ExtResource("forest_pine")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree06"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree06/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree07" type="Node2D" parent="World"]
+position = Vector2(-472.00, 695.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree07"]
+texture_filter = 1
+position = Vector2(-56.83, -136.39)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("forest_tree_big_2")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree07"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree07/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree08" type="Node2D" parent="World"]
+position = Vector2(-297.00, -641.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree08"]
+texture_filter = 1
+position = Vector2(-51.68, -124.02)
+scale = Vector2(0.49, 0.49)
+texture = ExtResource("forest_tree_big_2")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree08"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree08/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree09" type="Node2D" parent="World"]
+position = Vector2(-298.00, 707.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree09"]
+texture_filter = 1
+position = Vector2(-37.26, -144.50)
+scale = Vector2(0.57, 0.57)
+texture = ExtResource("forest_pine")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree09"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree09/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree10" type="Node2D" parent="World"]
+position = Vector2(-108.00, -634.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree10"]
+texture_filter = 1
+position = Vector2(-35.90, -139.23)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("forest_pine")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree10"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree10/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree11" type="Node2D" parent="World"]
+position = Vector2(63.00, -651.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree11"]
+texture_filter = 1
+position = Vector2(-38.18, -148.06)
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("forest_pine")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree11"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree11/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree12" type="Node2D" parent="World"]
+position = Vector2(240.00, -651.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree12"]
+texture_filter = 1
+position = Vector2(-36.28, -140.67)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("forest_pine")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree12"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree12/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree13" type="Node2D" parent="World"]
+position = Vector2(213.00, 676.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree13"]
+texture_filter = 1
+position = Vector2(-59.25, -142.21)
+scale = Vector2(0.56, 0.56)
+texture = ExtResource("forest_tree_big_2")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree13"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree13/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree14" type="Node2D" parent="World"]
+position = Vector2(398.00, -636.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree14"]
+texture_filter = 1
+position = Vector2(-48.76, -146.56)
+scale = Vector2(0.56, 0.56)
+texture = ExtResource("forest_tree_big_1")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree14"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree14/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree15" type="Node2D" parent="World"]
+position = Vector2(397.00, 708.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree15"]
+texture_filter = 1
+position = Vector2(-51.55, -123.72)
+scale = Vector2(0.49, 0.49)
+texture = ExtResource("forest_tree_big_2")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree15"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree15/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree16" type="Node2D" parent="World"]
+position = Vector2(565.00, -649.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree16"]
+texture_filter = 1
+position = Vector2(-33.72, -130.76)
+scale = Vector2(0.51, 0.51)
+texture = ExtResource("forest_pine")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree16"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree16/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree17" type="Node2D" parent="World"]
+position = Vector2(593.00, 688.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree17"]
+texture_filter = 1
+position = Vector2(-56.76, -136.22)
+scale = Vector2(0.54, 0.54)
+texture = ExtResource("forest_tree_big_2")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree17"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree17/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree18" type="Node2D" parent="World"]
+position = Vector2(758.00, -652.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree18"]
+texture_filter = 1
+position = Vector2(-57.57, -138.18)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("forest_tree_big_2")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree18"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree18/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree19" type="Node2D" parent="World"]
+position = Vector2(768.00, 673.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree19"]
+texture_filter = 1
+position = Vector2(-45.57, -136.96)
+scale = Vector2(0.52, 0.52)
+texture = ExtResource("forest_tree_big_0")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree19"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree19/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree20" type="Node2D" parent="World"]
+position = Vector2(922.00, -646.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree20"]
+texture_filter = 1
+position = Vector2(-39.35, -104.35)
+scale = Vector2(0.60, 0.60)
+texture = ExtResource("forest_tree_mid_0")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree20"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree20/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree21" type="Node2D" parent="World"]
+position = Vector2(923.00, 682.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree21"]
+texture_filter = 1
+position = Vector2(-43.08, -129.48)
+scale = Vector2(0.49, 0.49)
+texture = ExtResource("forest_tree_big_1")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree21"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree21/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree22" type="Node2D" parent="World"]
+position = Vector2(-1039.00, -480.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree22"]
+texture_filter = 1
+position = Vector2(-60.02, -144.05)
+scale = Vector2(0.57, 0.57)
+texture = ExtResource("forest_tree_big_2")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree22"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree22/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree23" type="Node2D" parent="World"]
+position = Vector2(1061.00, -480.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree23"]
+texture_filter = 1
+position = Vector2(-60.53, -145.28)
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("forest_tree_big_2")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree23"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree23/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree24" type="Node2D" parent="World"]
+position = Vector2(-1036.00, -305.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree24"]
+texture_filter = 1
+position = Vector2(-38.21, -101.32)
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("forest_tree_mid_0")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree24"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree24/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree25" type="Node2D" parent="World"]
+position = Vector2(1054.00, -305.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree25"]
+texture_filter = 1
+position = Vector2(-37.91, -146.99)
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("forest_pine")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree25"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree25/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree26" type="Node2D" parent="World"]
+position = Vector2(-1070.00, -130.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree26"]
+texture_filter = 1
+position = Vector2(-53.12, -127.48)
+scale = Vector2(0.51, 0.51)
+texture = ExtResource("forest_tree_big_2")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree26"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree26/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree27" type="Node2D" parent="World"]
+position = Vector2(1033.00, -130.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree27"]
+texture_filter = 1
+position = Vector2(-46.03, -138.35)
+scale = Vector2(0.53, 0.53)
+texture = ExtResource("forest_tree_big_1")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree27"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree27/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree28" type="Node2D" parent="World"]
+position = Vector2(-1063.00, 45.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree28"]
+texture_filter = 1
+position = Vector2(-34.96, -92.69)
+scale = Vector2(0.53, 0.53)
+texture = ExtResource("forest_tree_mid_0")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree28"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree28/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree29" type="Node2D" parent="World"]
+position = Vector2(1045.00, 45.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree29"]
+texture_filter = 1
+position = Vector2(-37.14, -144.01)
+scale = Vector2(0.57, 0.57)
+texture = ExtResource("forest_pine")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree29"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree29/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree30" type="Node2D" parent="World"]
+position = Vector2(-1044.00, 220.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree30"]
+texture_filter = 1
+position = Vector2(-36.98, -98.05)
+scale = Vector2(0.56, 0.56)
+texture = ExtResource("forest_tree_mid_0")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree30"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree30/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree31" type="Node2D" parent="World"]
+position = Vector2(1053.00, 220.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree31"]
+texture_filter = 1
+position = Vector2(-36.52, -96.85)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("forest_tree_mid_0")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree31"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree31/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree32" type="Node2D" parent="World"]
+position = Vector2(-1030.00, 395.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree32"]
+texture_filter = 1
+position = Vector2(-57.88, -138.92)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("forest_tree_big_2")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree32"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree32/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree33" type="Node2D" parent="World"]
+position = Vector2(1062.00, 395.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree33"]
+texture_filter = 1
+position = Vector2(-50.29, -151.16)
+scale = Vector2(0.57, 0.57)
+texture = ExtResource("forest_tree_big_0")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree33"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree33/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree34" type="Node2D" parent="World"]
+position = Vector2(-1057.00, 570.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree34"]
+texture_filter = 1
+position = Vector2(-60.97, -146.34)
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("forest_tree_big_2")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree34"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree34/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Tree35" type="Node2D" parent="World"]
+position = Vector2(1066.00, 570.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Tree35"]
+texture_filter = 1
+position = Vector2(-38.67, -149.94)
+scale = Vector2(0.59, 0.59)
+texture = ExtResource("forest_pine")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Tree35"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Tree35/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_tree")
+
+[node name="Prop00" type="Node2D" parent="World"]
+position = Vector2(-150.00, -125.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Prop00"]
+texture_filter = 1
+position = Vector2(-26.10, -60.32)
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("forest_lantern")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Prop00"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Prop00/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_prop")
+
+[node name="Prop01" type="Node2D" parent="World"]
+position = Vector2(150.00, -125.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Prop01"]
+texture_filter = 1
+position = Vector2(-26.10, -60.32)
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("forest_lantern")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Prop01"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Prop01/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_prop")
+
+[node name="Prop02" type="Node2D" parent="World"]
+position = Vector2(-120.00, 340.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Prop02"]
+texture_filter = 1
+position = Vector2(-27.00, -62.40)
+scale = Vector2(0.60, 0.60)
+texture = ExtResource("forest_lantern")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Prop02"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Prop02/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_prop")
+
+[node name="Prop03" type="Node2D" parent="World"]
+position = Vector2(120.00, 340.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Prop03"]
+texture_filter = 1
+position = Vector2(-27.00, -62.40)
+scale = Vector2(0.60, 0.60)
+texture = ExtResource("forest_lantern")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Prop03"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Prop03/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_prop")
+
+[node name="Prop04" type="Node2D" parent="World"]
+position = Vector2(85.00, 490.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Prop04"]
+texture_filter = 1
+position = Vector2(-20.14, -48.23)
+scale = Vector2(0.53, 0.53)
+texture = ExtResource("forest_sign")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Prop04"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Prop04/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_prop")
+
+[node name="Prop05" type="Node2D" parent="World"]
+position = Vector2(-720.00, 275.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Prop05"]
+texture_filter = 1
+position = Vector2(-22.91, -45.82)
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("forest_crate_small")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Prop05"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Prop05/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_prop")
+
+[node name="Prop06" type="Node2D" parent="World"]
+position = Vector2(-682.00, 285.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Prop06"]
+texture_filter = 1
+position = Vector2(-15.95, -40.70)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("forest_barrel")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Prop06"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Prop06/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_prop")
+
+[node name="Prop07" type="Node2D" parent="World"]
+position = Vector2(710.00, 270.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Prop07"]
+texture_filter = 1
+position = Vector2(-22.91, -45.82)
+scale = Vector2(0.58, 0.58)
+texture = ExtResource("forest_crate_small")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Prop07"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Prop07/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_prop")
+
+[node name="Prop08" type="Node2D" parent="World"]
+position = Vector2(740.00, 285.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Prop08"]
+texture_filter = 1
+position = Vector2(-15.95, -40.70)
+scale = Vector2(0.55, 0.55)
+texture = ExtResource("forest_barrel")
+centered = false
+
+[node name="Body" type="StaticBody2D" parent="World/Prop08"]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/Prop08/Body"]
+position = Vector2(0, -7)
+shape = SubResource("shape_prop")
+
+[node name="Prop09" type="Node2D" parent="World"]
+position = Vector2(-850.00, 340.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Prop09"]
+texture_filter = 1
+position = Vector2(-26.24, -45.44)
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("forest_bush_small")
+centered = false
+
+[node name="Prop10" type="Node2D" parent="World"]
+position = Vector2(850.00, 350.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Prop10"]
+texture_filter = 1
+position = Vector2(-26.24, -45.44)
+scale = Vector2(0.64, 0.64)
+texture = ExtResource("forest_bush_small")
+centered = false
+
+[node name="Prop11" type="Node2D" parent="World"]
+position = Vector2(-250.00, -385.00)
+
+[node name="Sprite2D" type="Sprite2D" parent="World/Prop11"]
+texture_filter = 1
+position = Vector2(-17.50, -28.50)
+scale = Vector2(0.50, 0.50)
+texture = ExtResource("forest_rock_2")
+centered = false
+
+[node name="WestWall" type="StaticBody2D" parent="World"]
+position = Vector2(-1152.00, 0.00)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/WestWall"]
+shape = SubResource("wall_vertical")
+
+[node name="EastWall" type="StaticBody2D" parent="World"]
+position = Vector2(1152.00, 0.00)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/EastWall"]
+shape = SubResource("wall_vertical")
+
+[node name="NorthWall" type="StaticBody2D" parent="World"]
+position = Vector2(0.00, -768.00)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/NorthWall"]
+shape = SubResource("wall_horizontal")
+
+[node name="SouthWall" type="StaticBody2D" parent="World"]
+position = Vector2(0.00, 768.00)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="World/SouthWall"]
+shape = SubResource("wall_horizontal")
+
+[node name="GoldHUD" type="CanvasLayer" parent="."]
+script = ExtResource("gold")
+
+[node name="Inventory" parent="." instance=ExtResource("inventory")]
+
+[node name="SkillTree" type="CanvasLayer" parent="."]
+script = ExtResource("skill")

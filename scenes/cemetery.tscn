@@ -1,0 +1,6 @@
+[gd_scene format=3 uid="uid://bh54tq516rlf5"]
+
+[ext_resource type="Script" uid="uid://2icfomj12gu8" path="res://scripts/cemetery.gd" id="1_cemetery"]
+
+[node name="HollowmereCemetery" type="Node2D" unique_id=167170061]
+script = ExtResource("1_cemetery")

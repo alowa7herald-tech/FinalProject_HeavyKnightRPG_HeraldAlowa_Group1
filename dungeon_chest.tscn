@@ -1,0 +1,86 @@
+[gd_scene format=3 uid="uid://cdvgc0jeu53sb"]
+
+[ext_resource type="Script" uid="uid://c7divif20bw1k" path="res://dungeon_chest.gd" id="1_jpahv"]
+[ext_resource type="Texture2D" uid="uid://dpmc60ecnq7tt" path="res://assets/dungeon/chest_sheet.png" id="2_lcwio"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_1g3rv"]
+atlas = ExtResource("2_lcwio")
+region = Rect2(0, 0, 44, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_83w1o"]
+atlas = ExtResource("2_lcwio")
+region = Rect2(44, 0, 44, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_2i8w8"]
+atlas = ExtResource("2_lcwio")
+region = Rect2(88, 0, 44, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_ct85g"]
+atlas = ExtResource("2_lcwio")
+region = Rect2(132, 0, 44, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_6f6u7"]
+atlas = ExtResource("2_lcwio")
+region = Rect2(176, 0, 44, 48)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_xkyfw"]
+atlas = ExtResource("2_lcwio")
+region = Rect2(220, 0, 44, 48)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_1vivr"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_1g3rv")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_83w1o")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_2i8w8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_ct85g")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_6f6u7")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_xkyfw")
+}],
+"loop": 0,
+"name": &"open",
+"speed": 8.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
+size = Vector2(39, 28.5)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8vrlf"]
+size = Vector2(76, 53)
+
+[node name="DungeonChest" type="Node2D" unique_id=141133097]
+script = ExtResource("1_jpahv")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1883973771]
+position = Vector2(240.5, 70.5)
+scale = Vector2(2.2045453, 1.5625)
+sprite_frames = SubResource("SpriteFrames_1vivr")
+animation = &"open"
+frame = 5
+frame_progress = 1.0
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1118523110]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=1515097691]
+visible = false
+position = Vector2(238, 83)
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="Area2D" type="Area2D" parent="." unique_id=93483814]
+collision_layer = 0
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="Area2D" unique_id=1837918646]
+visible = false
+position = Vector2(238, 79.5)
+shape = SubResource("RectangleShape2D_8vrlf")

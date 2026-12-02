@@ -1,0 +1,48 @@
+[gd_scene format=3 uid="uid://b0kp7gp7xe618"]
+
+[ext_resource type="Texture2D" path="res://assets/characters/wizard_sheet.png" id="1_3jsmo"]
+[ext_resource type="Script" uid="uid://dn17mcw3jnim1" path="res://scripts/wizard.gd" id="1_leome"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_leome"]
+atlas = ExtResource("1_3jsmo")
+region = Rect2(0, 0, 74, 177)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_8vrlf"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_leome")
+}],
+"loop": 1,
+"name": &"idle_down",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
+size = Vector2(46, 77)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8vrlf"]
+size = Vector2(93, 138.5)
+
+[node name="Wizard" type="CharacterBody2D" unique_id=1162201348]
+script = ExtResource("1_leome")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1890414322]
+position = Vector2(11.749997, -16.125004)
+texture_filter = 1
+scale = Vector2(0.85, 0.85)
+sprite_frames = SubResource("SpriteFrames_8vrlf")
+animation = &"idle_down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=647603017]
+visible = false
+position = Vector2(15, 2)
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=436577899]
+position = Vector2(9, -3)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=409153495]
+visible = false
+position = Vector2(6, -2)
+shape = SubResource("RectangleShape2D_8vrlf")

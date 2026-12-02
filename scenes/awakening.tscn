@@ -1,0 +1,81 @@
+[gd_scene format=3 uid="uid://lrdqq7ulsi05"]
+
+[ext_resource type="Script" uid="uid://cidl8rn23dl1k" path="res://scripts/awakening.gd" id="1_awk"]
+[ext_resource type="Script" uid="uid://decakq00x17q8" path="res://scripts/magic_circle.gd" id="2_circle"]
+[ext_resource type="TileSet" uid="uid://c7yiaa7n1g28x" path="res://assets/tilesets/main_hall.tres" id="3_tiles"]
+[ext_resource type="Texture2D" uid="uid://ck7j2dl1uwa8m" path="res://assets/characters/wizard_sheet.png" id="4_wizard"]
+[ext_resource type="PackedScene" uid="uid://bdofe5go7dv8q" path="res://scenes/player.tscn" id="5_player"]
+[ext_resource type="Script" uid="uid://bx2121pn0oed8" path="res://scripts/main_hall.gd" id="6_hall"]
+
+[sub_resource type="CanvasItemMaterial" id="CanvasItemMaterial_add"]
+blend_mode = 1
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wizard"]
+atlas = ExtResource("4_wizard")
+region = Rect2(0, 0, 74, 177)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wizard"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wizard")
+}],
+"loop": 1,
+"name": &"idle_down",
+"speed": 5.0
+}]
+
+[node name="Awakening" type="Node2D" unique_id=69130531]
+script = ExtResource("1_awk")
+
+[node name="Stage" type="Node2D" parent="." unique_id=1734102740]
+
+[node name="Void" type="ColorRect" parent="Stage" unique_id=986688010]
+offset_left = -1500.0
+offset_top = -1500.0
+offset_right = 2800.0
+offset_bottom = 2200.0
+mouse_filter = 2
+color = Color(0.055, 0.063, 0.102, 1)
+
+[node name="Hall" type="TileMapLayer" parent="Stage" unique_id=818778984]
+texture_filter = 1
+tile_set = ExtResource("3_tiles")
+script = ExtResource("6_hall")
+
+[node name="MagicCircle" type="Node2D" parent="Stage" unique_id=261044839]
+modulate = Color(1, 1, 1, 0)
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(640, 440)
+script = ExtResource("2_circle")
+
+[node name="Beam" type="Sprite2D" parent="Stage" unique_id=831249294]
+modulate = Color(0.55, 0.45, 1, 0)
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(640, 380)
+scale = Vector2(0.9, 6)
+
+[node name="Wizard" type="Node2D" parent="Stage" unique_id=947510231]
+position = Vector2(640, 290)
+
+[node name="Sprite" type="AnimatedSprite2D" parent="Stage/Wizard" unique_id=2043844647]
+texture_filter = 1
+scale = Vector2(0.7, 0.7)
+sprite_frames = SubResource("SpriteFrames_wizard")
+animation = &"idle_down"
+autoplay = "idle_down"
+
+[node name="StaffGlow" type="Sprite2D" parent="Stage/Wizard" unique_id=1929602810]
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(-12, -55)
+
+[node name="Player" parent="Stage" unique_id=1013378554 instance=ExtResource("5_player")]
+position = Vector2(640, 420)
+
+[node name="Sparks" type="CPUParticles2D" parent="Stage" unique_id=747221284]
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(640, 440)
+
+[node name="Burst" type="CPUParticles2D" parent="Stage" unique_id=495100262]
+material = SubResource("CanvasItemMaterial_add")
+position = Vector2(640, 430)

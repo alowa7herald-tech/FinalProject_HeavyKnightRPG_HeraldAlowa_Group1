@@ -1,0 +1,70 @@
+[gd_scene format=3 uid="uid://kicia8gaecyu"]
+
+[ext_resource type="Texture2D" uid="uid://icabsk6mgsgi" path="res://assets/characters/king_sheet.png" id="1_div27"]
+[ext_resource type="Script" uid="uid://bq6qs3ghueh1u" path="res://scripts/king.gd" id="1_fn2xo"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_fn2xo"]
+atlas = ExtResource("1_div27")
+region = Rect2(0, 0, 76, 134)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gmgs4"]
+atlas = ExtResource("1_div27")
+region = Rect2(76, 0, 76, 134)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_h63cl"]
+atlas = ExtResource("1_div27")
+region = Rect2(152, 0, 76, 134)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_o8jf3"]
+atlas = ExtResource("1_div27")
+region = Rect2(228, 0, 76, 134)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_85fbl"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_fn2xo")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gmgs4")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_h63cl")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_o8jf3")
+}],
+"loop": 1,
+"name": &"idle_down",
+"speed": 5.0
+}]
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_1vivr"]
+size = Vector2(59, 103)
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_8vrlf"]
+size = Vector2(180, 200)
+
+[node name="king" type="CharacterBody2D" unique_id=762648554]
+script = ExtResource("1_fn2xo")
+
+[node name="AnimatedSprite2D" type="AnimatedSprite2D" parent="." unique_id=1314799249]
+texture_filter = 1
+position = Vector2(553, 273)
+scale = Vector2(0.7, 0.7)
+sprite_frames = SubResource("SpriteFrames_85fbl")
+animation = &"idle_down"
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=585556150]
+visible = false
+position = Vector2(12.5, -14.5)
+shape = SubResource("RectangleShape2D_1vivr")
+
+[node name="InteractionArea" type="Area2D" parent="." unique_id=1168673126]
+position = Vector2(553, 273)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="InteractionArea" unique_id=378745065]
+visible = false
+shape = SubResource("RectangleShape2D_8vrlf")
+
+[connection signal="body_entered" from="InteractionArea" to="." method="_on_interaction_area_body_entered"]

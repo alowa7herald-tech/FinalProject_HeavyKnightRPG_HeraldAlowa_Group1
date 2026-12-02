@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://csw37saom0fjr"]
+
+[ext_resource type="Script" uid="uid://bpbbn547hwgv" path="res://scripts/ruche.gd" id="1_ruche"]
+[ext_resource type="SpriteFrames" uid="uid://bl2d0s4ship5c" path="res://assets/characters/ruche_frames.tres" id="2_frames"]
+
+[node name="Ruche" type="Node2D" unique_id=682810841]
+script = ExtResource("1_ruche")
+
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=1727599839]
+position = Vector2(0, 30)
+scale = Vector2(0.5, 0.5)
+sprite_frames = ExtResource("2_frames")
+animation = &"walk"
+frame_progress = 0.42071733
+offset = Vector2(3.5, -75.5)
